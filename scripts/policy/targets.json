@@ -1,0 +1,253 @@
+{
+  "description": "에듀링커 생태계 정책 정본(edupass-policy.json)을 전파·검사하는 대상 저장소 목록",
+  "defaultPatterns": [
+    {
+      "id": "legacy-free-until-2026",
+      "re": "2026년까지[^\"\\n]{0,20}(무료|전 기능)",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "id": "legacy-2026-free",
+      "re": "2026 무료",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "id": "legacy-2026-school-year-free",
+      "re": "2026학년도까지[^\"\\n]{0,12}무료",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "id": "legacy-freemium",
+      "re": "부분 유료화",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    },
+    {
+      "id": "legacy-2026-12-31",
+      "re": "2026-12-31",
+      "why": "런처 유료 기능 무료 기한은 정본 beta.launcherPaidFreeUntil(2027-04-30)에서만 나온다"
+    }
+  ],
+  "targets": {
+    "edulinker-sync-server": {
+      "repo": "neohum/edulinker-sync-server",
+      "localHint": "project2026/edulinker/sync-server",
+      "vendored": "policy/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "go",
+          "pkg": "main",
+          "path": "policy_gen.go"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "*.go"
+        ],
+        "literals": [
+          4900,
+          44000,
+          5500,
+          55000,
+          9900,
+          89000
+        ]
+      }
+    },
+    "edulinker-web-service": {
+      "repo": "neohum/edulinker_web_service",
+      "localHint": "project2026/edulinker/web_service",
+      "vendored": "src/lib/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "ts",
+          "path": "src/lib/edupass-policy.gen.ts"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "src/**/*.{ts,tsx,json}",
+          "public/**/*.js"
+        ],
+        "exclude": [
+          "public/legal/**",
+          "src/lib/legal-documents-data.ts",
+          "src/components/legal/**",
+          "src/lib/legal-notices.ts",
+          "src/components/legal/TermsAmendmentNotice.tsx",
+          "tests/legal-terms-amendment.test.tsx"
+        ],
+        "literals": [
+          9900,
+          89000,
+          99000,
+          5500,
+          55000,
+          71200,
+          1800000,
+          1980000
+        ],
+        "excludeWhy": {
+          "src/lib/legal-notices.ts": "약관 개정 공지는 변경 전 문구를 일부러 인용한다"
+        }
+      }
+    },
+    "all-market-launcher": {
+      "repo": "neohum/all_market",
+      "localHint": "all_market",
+      "vendored": "apps/launcher-test/frontend/src/lib/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "ts",
+          "path": "apps/launcher-test/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "knowledge",
+          "path": "packages/edu-taxonomy-engine/src/vector/policy-knowledge.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/classmanager/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/classmanager-test/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/next/frontend/src/lib/edupass-policy.gen.ts"
+        },
+        {
+          "lang": "ts",
+          "path": "apps/educanvas/src/lib/edupass-policy.gen.ts"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "data/**/*.json",
+          "apps/**/src/**/*.{ts,tsx}",
+          "packages/edu-taxonomy-engine/src/**/*.ts"
+        ],
+        "literals": [
+          9900,
+          89000,
+          5500,
+          55000,
+          12000,
+          130000,
+          66000,
+          25000,
+          220000
+        ],
+        "exclude": [
+          "apps/web/src/lib/format/korean-won.ts"
+        ],
+        "excludeWhy": {
+          "apps/web/src/lib/format/korean-won.ts": "숫자→한글 금액 변환 유틸의 예시 주석(요금이 아님)"
+        }
+      }
+    },
+    "all-market-web": {
+      "repo": "neohum/all_market",
+      "localHint": "all_market",
+      "vendored": "apps/web/src/lib/policy/edupass-policy.json",
+      "baselineFile": "apps/web/src/lib/policy/policy-baseline.json",
+      "generated": [
+        {
+          "lang": "all-market-web",
+          "path": "apps/web/src/lib/policy/generated-policy.ts"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "apps/web/src/**/*.{ts,tsx,json}"
+        ],
+        "literals": [],
+        "exclude": [
+          "apps/web/src/lib/policy/generated-policy.ts",
+          "apps/web/src/lib/policy/review-time.ts",
+          "apps/web/src/lib/settlement/payout-policy-copy.ts",
+          "apps/web/src/lib/settlement/withholding.ts",
+          "apps/web/src/lib/support-bot/knowledge-pack.web.json",
+          "apps/web/src/lib/contracts/templates.ts"
+        ],
+        "excludeWhy": {
+          "apps/web/src/lib/policy/generated-policy.ts": "정본에서 자동 생성된 올마켓 웹 정책 상수 파일",
+          "apps/web/src/lib/policy/review-time.ts": "생성된 정책 상수로 검수 소요 기간 문구를 조립하는 단일 정책 모듈",
+          "apps/web/src/lib/settlement/payout-policy-copy.ts": "생성된 정책 상수로 정산 안내 문구를 조립하는 단일 문구 모듈",
+          "apps/web/src/lib/settlement/withholding.ts": "생성된 정책 상수로 원천징수 세율·계산을 수행하는 단일 정산 모듈",
+          "apps/web/src/lib/support-bot/knowledge-pack.web.json": "원본에서 파생된 지식 묶음 산출물. 원본 가운데 apps/web/src 안의 것만 이 검사가 본다(docs/ 의 원본은 범위 밖 — 묶음 빌드가 생성 상수를 읽게 하는 일은 all_market 후속)",
+          "apps/web/src/lib/contracts/templates.ts": "사람이 직접 검토하는 법적 계약서 템플릿 문구"
+        },
+        "patterns": [
+          {
+            "id": "price-cap",
+            "re": "(50,000\\s*원|5만\\s*원)\\s*까지",
+            "why": "창작자 상품 가격 상한 없음(정본 listing.creatorPriceCap=null) — 50,000원·5만 원 상한 문구를 화면에 직접 적지 않는다"
+          },
+          {
+            "id": "auto-approval",
+            "re": "즉시\\s*자동\\s*승인",
+            "why": "자료는 최대 5일 검수를 거치며(정본 review.maxDays=5) 즉시 자동 승인 문구를 화면에 쓰지 않는다"
+          },
+          {
+            "id": "business-income-withholding-tax",
+            "re": "사업소득 원천징수세",
+            "why": "모든 창작자 기본은 기타소득이며 사업자로 선언한 창작자만 사업소득(정본 payout.withholding) — 일괄 사업소득 원천징수세 문구를 쓰지 않는다"
+          },
+          {
+            "id": "withholding-rate-income-first",
+            "re": "(기타소득|사업소득)[^\\n]{0,14}\\d+(\\.\\d+)?\\s*%",
+            "unless": "필요경비",
+            "why": "원천징수 세율은 정본 payout.withholding(기타소득 8.8%, 사업소득 3.3%)에서 생성된 상수를 쓰며 화면에 직접 적지 않는다"
+          },
+          {
+            "id": "withholding-rate-context",
+            "re": "(원천징수|저작권료|세율)[^\\n]{0,12}\\d+(\\.\\d+)?\\s*%",
+            "why": "원천징수 세율은 정본 payout.withholding(기타소득 8.8%, 사업소득 3.3%)에서 생성된 상수를 쓰며 화면에 직접 적지 않는다"
+          },
+          {
+            "id": "withholding-rate-first",
+            "re": "\\d+(\\.\\d+)?\\s*%[^\\n]{0,10}(원천징수|기타소득|사업소득)",
+            "why": "원천징수 세율은 정본 payout.withholding(기타소득 8.8%, 사업소득 3.3%)에서 생성된 상수를 쓰며 화면에 직접 적지 않는다"
+          },
+          {
+            "id": "review-time",
+            "re": "(검증|검수)[^\\n]{0,12}최대\\s*\\d+\\s*일",
+            "why": "검수 소요 기간은 정본 review.maxDays(5일)에서 생성된 상수를 쓰며 화면에 직접 적지 않는다"
+          }
+        ]
+      }
+    },
+    "cloud-school": {
+      "repo": "neohum/cloud-school",
+      "localHint": "../orca/cloud-school",
+      "vendored": "internal/core/policy/edupass-policy.json",
+      "generated": [
+        {
+          "lang": "go",
+          "pkg": "core",
+          "path": "internal/core/policy_gen.go"
+        }
+      ],
+      "scan": {
+        "paths": [
+          "data/**/*.json",
+          "web/templates/**/*.html"
+        ],
+        "literals": [],
+        "note": "가격 리터럴은 cloud-school 의 TestNoPriceLiteralsOutsideTheCatalog 가 검사하므로 literals 는 비워 두고, 구 베타 문구 패턴만 스캔한다"
+      }
+    },
+    "create-agent-harness": {
+      "repo": "neohum/create-agent-harness",
+      "localHint": "create-agent-harness",
+      "vendored": "template/policy/edupass-policy.json",
+      "generated": [],
+      "scan": {
+        "paths": [],
+        "literals": []
+      },
+      "vendoredTools": "template/scripts/policy"
+    }
+  }
+}

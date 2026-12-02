@@ -1,0 +1,209 @@
+{
+  "version": "2026-12-01",
+  "source": "에듀링커 생태계 공개 정책의 유일한 정본(SSOT). 판매자 정산 비율 등 내부 조건은 여기에 두지 않는다(클라이언트 번들로 나간다). 다른 저장소는 수동 복사하지 않고 tools/policy/propagate.mjs 로 생성·전파된 사본을 두며 tools/policy/check.mjs(fail-closed 검사)로 일치 여부를 강제한다.",
+  "pro": {
+    "monthlyKRW": 9900,
+    "annualKRW": 89000,
+    "vatIncluded": true,
+    "freeUntil": "2027-04-30"
+  },
+  "students": {
+    "free": 35,
+    "pro": 200
+  },
+  "paidMaterials": {
+    "includedListPriceMaxKRW": 0,
+    "proMonthlyPoints": 12000,
+    "proAnnualPoints": 130000,
+    "marketPassMonthlyPoints": 6000,
+    "marketPassAnnualPoints": 66000,
+    "dailyLimit": null
+  },
+  "cloudSchool": {
+    "free": {
+      "staticApps": 3,
+      "dynamicApps": 3
+    },
+    "pro": {
+      "staticApps": 15,
+      "dynamicApps": 5,
+      "trafficGB": 100
+    }
+  },
+  "compare": [
+    {
+      "key": "launcher",
+      "label": "웹·데스크톱 런처, 수업도구·에디터 플러그인",
+      "free": "모두 사용",
+      "pro": "모두 사용"
+    },
+    {
+      "key": "students",
+      "label": "학생 기기 연결 (QR·PIN)",
+      "free": "최대 35명",
+      "pro": "최대 200명",
+      "note": "준비 중"
+    },
+    {
+      "key": "collect",
+      "label": "과제 수합 (제출 받기·목록)",
+      "free": "사용",
+      "pro": "사용"
+    },
+    {
+      "key": "gallery",
+      "label": "실시간 과제 갤러리 (바둑판 한눈에 보기)",
+      "free": null,
+      "pro": "사용"
+    },
+    {
+      "key": "lock",
+      "label": "교실 전체 화면 잠금",
+      "free": null,
+      "pro": "사용"
+    },
+    {
+      "key": "freeMaterials",
+      "label": "올마켓 무료 공개 자료",
+      "free": "무제한 다운로드",
+      "pro": "무제한 다운로드"
+    },
+    {
+      "key": "paidMaterials",
+      "label": "올마켓 유료 자료 & 웹앱 (포인트 이용)",
+      "free": "단건 구매",
+      "pro": "월 12,000 P / 연 130,000 P 일 제한 없이 전 상품 자유 이용"
+    },
+    {
+      "key": "otherPaid",
+      "label": "포인트 소진 시 유료 자료",
+      "free": "단건 구매",
+      "pro": "단건 구매"
+    },
+    {
+      "key": "paas",
+      "label": "클라우드 스쿨 앱 호스팅",
+      "free": "정적 3개 + 동적 3개",
+      "pro": "정적 15개 + 동적 5개, 트래픽 100GB"
+    },
+    {
+      "key": "paasExtras",
+      "label": "배포 앱 짧은 주소 · 학급 코드 잠금",
+      "free": null,
+      "pro": "사용"
+    },
+    {
+      "key": "ai",
+      "label": "AI 심층 수업 분석 리포트 · HWPX 시험지 채점 (외부 AI 연결)",
+      "free": null,
+      "pro": "사용"
+    },
+    {
+      "key": "r2",
+      "label": "런처 설정·대화 클라우드 동기화 (기기 바꿔도 복원)",
+      "free": null,
+      "pro": "사용"
+    },
+    {
+      "key": "creatorH",
+      "label": "마켓 출품 시 호스팅 지원 포인트(H) 적립",
+      "free": "1배",
+      "pro": "1.5배"
+    }
+  ],
+  "marketPass": {
+    "monthlyKRW": 5500,
+    "annualKRW": 55000,
+    "monthlyPoints": 6000,
+    "annualPoints": 66000,
+    "vatIncluded": true,
+    "dailyLimit": null,
+    "includesCloudSchool": false,
+    "includesClassroomPro": false
+  },
+  "school": {
+    "periods": [
+      "annual"
+    ],
+    "basis": "pro.annualKRW",
+    "discountRate": 0.2,
+    "perSeatAnnualKRW": 71200,
+    "vatIncluded": true,
+    "note": "개인 Pro 연간 × 학교 구성원 수 × (1−20%)"
+  },
+  "cloudSchoolStandalone": {
+    "monthlyKRW": 5000,
+    "annualKRW": 50000,
+    "vatIncluded": true,
+    "note": "클라우드 스쿨 프로 단독 요금(올마켓·교실 기능 미포함)"
+  },
+  "beta": {
+    "launcherPaidFreeUntil": "2027-04-30",
+    "timezone": "Asia/Seoul",
+    "afterBeta": {
+      "launcherTrialDays": 30,
+      "trialStartsAt": "firstUseOrBetaEnd",
+      "onTrialEnd": "notifyThenUserChoosesPayOrLock",
+      "note": "기존 회원은 2027-05-01부터, 신규 회원은 유료 기능 첫 사용일부터 30일 무료 체험 뒤 결제 안내와 결제/잠그기 선택 제공"
+    },
+    "otherServices": "무료 기본은 무료, 유료 요금제는 원하는 사람만 결제(기존대로)"
+  },
+  "payout": {
+    "thresholdPoints": 100000,
+    "teacherVerification": false,
+    "teacherLockDays": 7,
+    "teacherDualEmploymentNotice": true,
+    "withholding": {
+      "otherIncomeRatePercent": 8.8,
+      "businessDeclaredRatePercent": 3.3,
+      "default": "otherIncome",
+      "businessDeclaredRequires": "본인 선언 + 세무사 확인",
+      "note": "모든 창작자 기본은 기타소득, 사업자로 직접 선언한 창작자만 사업소득"
+    },
+    "transferTargetBusinessDays": 5,
+    "sellerStatus": "selfDeclared",
+    "note": "모든 회원 누적 100,000P 도달 시 정산 신청 가능, 교사 인증 없음, 교사 등록 회원만 겸직허가 서류 안내 및 7일 정산 락 적용"
+  },
+  "chatbot": {
+    "knowledgeChatbot": "unlimited",
+    "note": "에듀링커 생태계 지식 챗봇(에이전트 연결 없음)은 제한 없이 무료"
+  },
+  "privacy": {
+    "forbiddenStudentData": [
+      "실명",
+      "학번",
+      "연락처",
+      "상담 기록"
+    ],
+    "rule": "학생 식별 정보는 저장소와 외부 서비스에 두지 않는다"
+  },
+  "backupTerm": {
+    "perSchoolYearKRW": 9900,
+    "vatIncluded": true,
+    "status": "정책안",
+    "note": "학년도 백업권(수업관리) — 학년도 마감 자동 스냅샷·신학기 복원, 1회 구매로 센다. 2026-11-28 코드에 있던 값을 정본으로 옮김(값 변경 없음)."
+  },
+  "cloudSchoolProPlus": {
+    "monthlyKRW": 12000,
+    "annualKRW": 120000,
+    "vatIncluded": true,
+    "note": "클라우드 스쿨 프로플러스(단독) — cloud-school internal/core/pricing.go PlanProPlus 와 같은 값. 2026-11-28 정본으로 옮김(값 변경 없음)."
+  },
+  "listing": {
+    "creatorPriceCap": null,
+    "highPriceThreshold": 10000,
+    "highPriceRequires": [
+      "preview",
+      "composition",
+      "review"
+    ],
+    "sellerOfRecord": "platform",
+    "note": "가격 상한 없음(2026-12-01). 1만 원 초과는 미리보기·구성 명세·검수"
+  },
+  "review": {
+    "maxDays": 5,
+    "ackRequiredAtUpload": true,
+    "ackVersion": "v1",
+    "note": "자료 검증에는 최대 5일이 걸릴 수 있다. 등록 때 확인을 받는다"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "description": "프로바이더별 계정 전역 클라우드 토큰 환경변수 금지 및 스코프 토큰 허용 정책",
+  "providers": {
+    "railway": {
+      "forbidden": [
+        "RAILWAY_API_TOKEN"
+      ],
+      "allowed": [
+        "RAILWAY_TOKEN",
+        "RAILWAY_STAGING_TOKEN",
+        "RAILWAY_CANARY_TOKEN"
+      ]
+    },
+    "cloudflare": {
+      "forbidden": [
+        "CLOUDFLARE_API_KEY",
+        "CF_API_KEY"
+      ],
+      "allowed": [
+        "CLOUDFLARE_API_TOKEN"
+      ]
+    }
+  }
+}

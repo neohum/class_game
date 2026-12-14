@@ -22,7 +22,6 @@
     "harness": {
       "command": "node",
       "args": [
-        "scripts/loop/mcp-harness.mjs",
         "scripts/loop/mcp-harness.ts"
       ],
       "env": {}
